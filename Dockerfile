@@ -16,8 +16,7 @@ LABEL \
 # Install packages, download files ...
 # hadolint ignore=DL3009,DL4006
 RUN docker-apt-install gnupg && \
-	APT_ARCHITECTURES="i386 amd64" apt-add-repo "winehq" https://dl.winehq.org/wine-builds/ubuntu/ main D43F640145369C51D786DDEA76F1A20FF987672F && \
-	dpkg --add-architecture i386 && \
+	apt-add-repo "winehq" https://dl.winehq.org/wine-builds/ubuntu/ main D43F640145369C51D786DDEA76F1A20FF987672F && \
 	apt-get update && \
 	docker-apt \
 		dbus \
